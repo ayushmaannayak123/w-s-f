@@ -1,0 +1,23 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data (raw CSVs excluded — too large, get them from Kaggle instead)
+data/*.csv
+
+# Cleaned dataset and trained model ARE committed (needed for deployment
+# on Streamlit Cloud, which can't run the raw Kaggle download/training
+# pipeline itself). Regenerate locally anytime with:
+#   python src/data_prep.py && python src/forecast_model.py
+# data/*.parquet
+# models/*.pkl
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
