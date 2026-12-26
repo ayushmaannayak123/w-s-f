@@ -20,8 +20,8 @@ serves both through an interactive Streamlit app.
 ## Project structure
 
 ```
-walmart-sales-forecasting/
-├── data/                     # place train.csv, features.csv, stores.csv here
+w-s-f/
+├── data/                     # cleaned dataset (raw Kaggle CSVs go here to retrain)
 ├── notebooks/
 │   ├── 01_eda.ipynb          # exploratory analysis
 │   └── 02_modeling.ipynb     # model experimentation
@@ -32,48 +32,50 @@ walmart-sales-forecasting/
 │   └── predict.py            # inference wrapper used by the app
 ├── app/
 │   └── app.py                # Streamlit app
-├── models/                   # trained model saved here after training
+├── models/                   # trained XGBoost model
 ├── .streamlit/
 │   └── config.toml           # app theming
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Setup
+## Results
+
+On the last 12 weeks of data (10 Aug to 26 Oct 2012, 35,563 store and department rows the
+model never saw), the saved XGBoost model scores a **WMAE of about 2,802**. Average weekly
+sales in that period are about 15,588 per department.
+
+## Run it
+
+The cleaned dataset and the trained model are included, so the app works straight after
+installing.
 
 ```bash
-git clone <your-repo-url>
-cd walmart-sales-forecasting
+git clone https://github.com/ayushmaannayak123/w-s-f.git
+cd w-s-f
 
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+venv\Scripts\activate           # macOS/Linux: source venv/bin/activate
 
 pip install -r requirements.txt
-```
-
-## Get the data
-
-1. Go to Kaggle and download **"Walmart Recruiting - Store Sales Forecasting"**
-2. Place `train.csv`, `features.csv`, and `stores.csv` into the `data/` folder
-
-## Run it — step by step
-
-```bash
-# 1. Build the cleaned, merged dataset (run once; cached after this)
-python src/data_prep.py
-
-# 2. Train the forecasting model — prints WMAE score, saves the model
-python src/forecast_model.py
-
-# 3. (optional) Explore holiday/markdown impact from the command line
-python src/impact_analysis.py
-
-# 4. Launch the app
 streamlit run app/app.py
 ```
 
 The app opens in your browser at `http://localhost:8501`. Pick a store and
 department from the sidebar to see the forecast and impact analysis update.
+
+## Retrain from the raw data (optional)
+
+1. Download **"Walmart Recruiting - Store Sales Forecasting"** from Kaggle.
+2. Put `train.csv`, `features.csv` and `stores.csv` into the `data/` folder and delete
+   `data/cleaned_data.parquet`, otherwise the cached version is used.
+3. Run the pipeline:
+
+```bash
+python src/data_prep.py         # merge and clean
+python src/forecast_model.py    # train, print WMAE, save the model
+python src/impact_analysis.py   # optional: holiday and markdown impact
+```
 
 ## Notebooks
 
